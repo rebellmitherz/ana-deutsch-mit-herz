@@ -110,9 +110,9 @@ a{color:var(--gold)}
 
 <header>
   <h1><span class="grad">Deutsch mit Herz</span><br>für Ana ❤</h1>
-  <p class="sub">Deine <b>komplett neue</b> Lernseite — neue Wörter, neue Fragen, neue Spiele. Deutsch <b>B2 bis C1</b>, mit Liebe gemacht: Pflege, Gefühle, Zuhause &amp; Telefon.</p>
+  <p class="sub">Neue Themen fürs echte Leben in Deutschland: <b>Bahn &amp; Stadt, Geld &amp; Wohnung, Arzt &amp; Apotheke, Arbeit &amp; Papiere</b>. Deutsch <b>B2 bis C1</b> — praktisch, klar und spielerisch.</p>
   <p class="sub" style="font-size:16px">🇬🇪 <b>ქართველი ქალებისთვის:</b> ისწავლე გერმანული ენა თამაშით — ახალი სიტყვები, გრამატიკა, მოსმენა და თამაშები (დონე B2–C1). ყოველი სწორი პასუხი = +10 XP!</p>
-  <span class="badge">✨ NEU · Alle Fragen sind neu · 12. November 2026</span>
+  <span class="badge">✨ NEUES UPDATE · Andere Themen, neue Fragen · 16. Dezember 2026</span>
   <div class="lvlbar"><span class="muted"><b>Niveau wählen:</b></span>
     <button class="lvlbtn" data-lvl="Alle">Alle</button>
     <button class="lvlbtn" data-lvl="B2">B2</button>
@@ -123,7 +123,7 @@ a{color:var(--gold)}
 <main>
   <div class="hero">
     <div class="herocard big">
-      <h2>„Du lernst nicht nur Deutsch.<br>Du eroberst Herzen.“ 💋</h2>
+      <h2>„Deutsch, das du draußen<br>wirklich brauchst.“ 🇩🇪</h2>
       <p class="muted">🇬🇪 დაიწყე დღესვე — ყოველი სწორი პასუხი = +10 XP!<br>Jede richtige Antwort: <b style="color:#fff">+10 XP</b> · Perfekte Runde: <b style="color:#fff">+25 Bonus</b>. Dein Fortschritt bleibt auf diesem Handy gespeichert — auch deine alten Punkte von der früheren Seite.</p>
       <div><button onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">▶ Jetzt spielen</button>
       <button class="ghost" onclick="replayIntro()">💗 Herz nochmal fliegen lassen</button></div>
@@ -164,14 +164,14 @@ a{color:var(--gold)}
   </section>
 
   <section>
-    <h2>🎧 Hör-Prüfung (B2/C1) — neu: „Der Anruf“</h2>
+    <h2>🎧 Hör-Prüfung (B2/C1) — neu: Bahnhof &amp; Wohnung</h2>
     <p class="muted">Wie in der echten Prüfung: Text mit ▶ anhören, dann jede Frage antippen. Transkript am Ende anzeigen.</p>
     <div id="pruefBox"></div>
   </section>
 
   <section>
     <h2>⚔️ Grammatik-Duell — neu</h2>
-    <p class="muted">Neue Themen: weil &amp; obwohl, höfliche Bitten, <i>sich freuen auf</i>, <i>zu</i> + Infinitiv, Komparativ und mehr.</p>
+    <p class="muted">Neue Themen: <i>nachdem, sobald, falls</i>, Passiv, Konjunktiv II, Relativsätze, <i>trotz</i> und <i>wegen</i>.</p>
     <div id="gramBox"></div>
   </section>
 
@@ -205,96 +205,97 @@ a{color:var(--gold)}
     <div style="overflow-x:auto"><table><thead><tr><th>Deutsch</th><th>🔊</th><th>ქართული</th><th>Beispiel</th><th>Niveau</th></tr></thead><tbody id="wordTable"></tbody></table></div>
   </section>
 
-  <footer>Mit ❤ gemacht für Ana · Deutsch mit Herz · Neue Fragen: 12. November 2026</footer>
+  <footer>Für Ana · Deutsch mit Herz · Update: 16. Dezember 2026</footer>
 </main>
 <button id="replayHeart" title="Herz-Intro noch einmal" onclick="replayIntro()">💗</button>
 
 <script>
 "use strict";
-/* ===== KOMPLETT NEUE INHALTE — 12.11.2026 (keine Fragen von der alten Seite) ===== */
+/* ===== UPDATE 16.12.2026 — neue praktische Themen, neue Fragen ===== */
 const PACKS=[
-{ id:"ana-pflege-herz", date:"12. November 2026", level:"B2", title:"B2-Paket: Pflege mit Herz",
+{ id:"ana-unterwegs", date:"16. Dezember 2026", level:"B2", title:"B2-Paket: Bahn, Bus & Stadt",
   words:[
-   {de:"der Blutdruck",ka:"სისხლის წნევა",img:"🩺",ex:"Ich messe der Seniorin jeden Morgen den Blutdruck und schreibe den Wert auf."},
-   {de:"die Tablette",ka:"აბი",img:"💊",ex:"Die Tablette nimmt sie immer nach dem Frühstück mit einem Glas Wasser."},
-   {de:"der Rollstuhl",ka:"ეტლი",img:"🦽",ex:"Mit dem Rollstuhl fahren wir bei schönem Wetter in den Park."},
-   {de:"die Geduld",ka:"მოთმინება",img:"🌿",ex:"Für diese Arbeit braucht man viel Geduld und ein großes Herz."},
-   {de:"vorsichtig",ka:"ფრთხილად",img:"👐",ex:"Bitte seien Sie vorsichtig, der Boden ist nach dem Wischen noch nass."},
-   {de:"begleiten",ka:"თანხლება",img:"🤝",ex:"Ich begleite Frau Müller morgen zu ihrem Termin beim Arzt."},
-   {de:"aufmuntern",ka:"გამხნევება",img:"🌞",ex:"Mit einem Lächeln und einem netten Wort kann man jeden Menschen aufmuntern."},
-   {de:"die Decke",ka:"საბანი",img:"🛏️",ex:"Am Abend lege ich ihr eine warme Decke über die Beine."},
-   {de:"zuverlässig",ka:"საიმედო",img:"⭐",ex:"Die Familie sagt, Ana ist zuverlässig und immer pünktlich."},
-   {de:"sich wohlfühlen",ka:"თავი კარგად გრძნობა",img:"🏡",ex:"Bei Ana fühlt sich die Seniorin sicher und wohl."}
+   {de:"die Verspätung",ka:"დაგვიანება",img:"⏱️",ex:"Der Zug hat heute zwanzig Minuten Verspätung."},
+   {de:"umsteigen",ka:"გადაჯდომა",img:"🚉",ex:"In Saarbrücken müssen wir in einen anderen Zug umsteigen."},
+   {de:"der Anschluss",ka:"შემდგომი მატარებელი",img:"🔁",ex:"Wenn wir zu spät ankommen, verpassen wir unseren Anschluss."},
+   {de:"die Haltestelle",ka:"გაჩერება",img:"🚏",ex:"Die Haltestelle ist direkt vor dem Supermarkt."},
+   {de:"die Fahrkarte",ka:"ბილეთი",img:"🎫",ex:"Bitte zeigen Sie dem Kontrolleur Ihre Fahrkarte."},
+   {de:"gültig",ka:"მოქმედი",img:"✅",ex:"Dieses Ticket ist nur heute und nur für eine Fahrt gültig."},
+   {de:"ausfallen",ka:"გაუქმება",img:"❌",ex:"Wegen eines technischen Problems fällt der nächste Zug aus."},
+   {de:"die Richtung",ka:"მიმართულება",img:"🧭",ex:"Wir fahren in Richtung Trier, nicht nach Mannheim."},
+   {de:"der Stau",ka:"საცობი",img:"🚗",ex:"Auf der Autobahn ist ein langer Stau, wir brauchen mehr Zeit."},
+   {de:"tanken",ka:"საწვავის ჩასხმა",img:"⛽",ex:"Vor der langen Fahrt müssen wir noch tanken."}
   ]},
-{ id:"ana-gefuehle-liebe", date:"12. November 2026", level:"B2", title:"B2-Paket: Gefühle & Liebe",
+{ id:"ana-geld-wohnung", date:"16. Dezember 2026", level:"B2", title:"B2-Paket: Geld, Einkaufen & Wohnung",
   words:[
-   {de:"vermissen",ka:"მენატრება",img:"💭",ex:"Wenn Ana in Georgien ist, vermisst Emilio sie sehr."},
-   {de:"dankbar",ka:"მადლიერი",img:"🙏",ex:"Ich bin dir von Herzen dankbar für alles, was du für mich tust."},
-   {de:"stolz",ka:"ამაყი",img:"🦁",ex:"Sie ist stolz, weil sie die deutsche Prüfung so gut geschafft hat."},
-   {de:"das Lächeln",ka:"ღიმილი",img:"😊",ex:"Dein Lächeln macht meinen ganzen Tag schöner."},
-   {de:"umarmen",ka:"ჩახუტება",img:"🤗",ex:"Zur Begrüßung umarmen sie sich herzlich."},
-   {de:"vertrauen",ka:"ნდობა",img:"💞",ex:"Vertrauen ist die Basis für eine gute Beziehung und gute Pflege."},
-   {de:"der Kuss",ka:"კოცნა",img:"💋",ex:"Zum Abschied gibt er ihr einen Kuss auf die Wange."},
-   {de:"bezaubernd",ka:"მომხიბვლელი",img:"✨",ex:"Sie sieht heute Abend einfach bezaubernd aus."},
-   {de:"die Sehnsucht",ka:"ძლიერი მონატრება",img:"🌙",ex:"Nachts hat sie große Sehnsucht nach ihrer Familie in Georgien."},
-   {de:"hinreißend",ka:"მომაჯადოებელი",img:"🔥",ex:"Mit diesem Kleid siehst du hinreißend aus."}
+   {de:"die Quittung",ka:"ქვითარი",img:"🧾",ex:"Bewahre die Quittung auf, falls mit dem Gerät etwas nicht stimmt."},
+   {de:"der Rabatt",ka:"ფასდაკლება",img:"🏷️",ex:"Auf diese Jacke gibt es heute dreißig Prozent Rabatt."},
+   {de:"umtauschen",ka:"გაცვლა",img:"🔄",ex:"Die Schuhe sind zu klein, ich möchte sie umtauschen."},
+   {de:"die Rechnung",ka:"ანგარიში",img:"📄",ex:"Die Rechnung für den Strom kommt einmal im Monat."},
+   {de:"überweisen",ka:"გადარიცხვა",img:"🏦",ex:"Ich überweise die Miete immer am ersten Tag des Monats."},
+   {de:"der Mietvertrag",ka:"ქირავნობის ხელშეკრულება",img:"🔑",ex:"Im Mietvertrag steht genau, wie hoch die Miete ist."},
+   {de:"die Kaution",ka:"დეპოზიტი",img:"💶",ex:"Beim Einzug muss man meistens eine Kaution bezahlen."},
+   {de:"der Vermieter",ka:"გამქირავებელი",img:"🏠",ex:"Wenn die Heizung kaputt ist, rufe ich den Vermieter an."},
+   {de:"die Heizung",ka:"გათბობა",img:"🔥",ex:"Seit gestern funktioniert die Heizung im Schlafzimmer nicht."},
+   {de:"die Reparatur",ka:"შეკეთება",img:"🛠️",ex:"Die Reparatur des Wasserhahns dauert ungefähr eine Stunde."}
   ]},
-{ id:"ana-zuhause-kueche", date:"12. November 2026", level:"B2", title:"B2-Paket: Zuhause & Küche",
+{ id:"ana-arzt-apotheke", date:"16. Dezember 2026", level:"B2", title:"B2-Paket: Arzt, Körper & Apotheke",
   words:[
-   {de:"die Zutat",ka:"ინგრედიენტი",img:"🥕",ex:"Für die Suppe fehlen noch zwei Zutaten: Karotten und Sellerie."},
-   {de:"würzen",ka:"შეკმაზვა",img:"🧂",ex:"Bitte würze die Suppe nicht zu scharf, die Seniorin mag es mild."},
-   {de:"köcheln",ka:"ნელ ცეცხლზე ხარშვა",img:"🍲",ex:"Die Soße muss noch zwanzig Minuten leise köcheln."},
-   {de:"der Löffel",ka:"კოვზი",img:"🥄",ex:"Sie isst die Suppe langsam mit einem kleinen Löffel."},
-   {de:"aufräumen",ka:"დალაგება",img:"🧹",ex:"Nach dem Essen räumen wir zusammen die Küche auf."},
-   {de:"die Wäsche",ka:"სარეცხი",img:"👕",ex:"Die Wäsche hängt schon auf der Leine und trocknet in der Sonne."},
-   {de:"gemütlich",ka:"მყუდრო",img:"🛋️",ex:"Am Abend ist es im Wohnzimmer warm und gemütlich."},
-   {de:"der Duft",ka:"სურნელი",img:"🌹",ex:"Der Duft von frischem Kaffee zieht durch die ganze Wohnung."},
-   {de:"probieren",ka:"გასინჯვა",img:"👩‍🍳",ex:"Probier mal! Die Suppe ist heute besonders lecker."},
-   {de:"das Rezept",ka:"რეცეპტი",img:"📖",ex:"Dieses Rezept hat sie von ihrer Großmutter aus Georgien."}
+   {de:"der Schmerz",ka:"ტკივილი",img:"🤕",ex:"Seit zwei Tagen habe ich einen starken Schmerz im Rücken."},
+   {de:"schwindelig",ka:"თავბრუ მეხვევა",img:"💫",ex:"Mir ist schwindelig, ich muss mich kurz hinsetzen."},
+   {de:"die Überweisung",ka:"მიმართვა",img:"🩺",ex:"Für den Facharzt brauche ich eine Überweisung vom Hausarzt."},
+   {de:"die Untersuchung",ka:"გამოკვლევა",img:"🔍",ex:"Die Untersuchung hat gezeigt, dass alles in Ordnung ist."},
+   {de:"nüchtern",ka:"უზმოზე",img:"🌅",ex:"Zur Blutabnahme müssen Sie morgen nüchtern kommen."},
+   {de:"die Entzündung",ka:"ანთება",img:"🦠",ex:"Die Ärztin sagt, es ist nur eine kleine Entzündung im Hals."},
+   {de:"husten",ka:"ხველა",img:"😷",ex:"Nachts muss er viel husten und kann schlecht schlafen."},
+   {de:"das Fieber",ka:"სიცხე",img:"🌡️",ex:"Wenn das Fieber über 39 Grad steigt, rufen Sie bitte an."},
+   {de:"die Nebenwirkung",ka:"გვერდითი მოვლენა",img:"💊",ex:"Müdigkeit kann eine Nebenwirkung von diesem Medikament sein."},
+   {de:"die Krankschreibung",ka:"ავადმყოფობის ცნობა",img:"📋",ex:"Die Krankschreibung schickt die Praxis direkt an den Arbeitgeber."}
   ]},
-{ id:"ana-telefon-familie", date:"12. November 2026", level:"C1", title:"C1-Paket: Telefon & Familie",
+{ id:"ana-arbeit-papiere", date:"16. Dezember 2026", level:"C1", title:"C1-Paket: Arbeit, Papiere & Gespräche",
   words:[
-   {de:"der Anruf",ka:"ზარი",img:"📞",ex:"Der Anruf der Tochter kommt jeden Sonntag um zehn Uhr."},
-   {de:"zurückrufen",ka:"გადმორეკვა",img:"📲",ex:"Ich habe die Familie nicht erreicht, aber sie ruft mich heute noch zurück."},
-   {de:"vereinbaren",ka:"შეთანხმება",img:"📅",ex:"Wir vereinbaren am Telefon einen Termin für das erste Kennenlernen."},
-   {de:"Bescheid sagen",ka:"აცნობო",img:"📢",ex:"Bitte sagen Sie mir Bescheid, wenn etwas fehlt oder nicht stimmt."},
-   {de:"die Absprache",ka:"შეთანხმებული პირობა",img:"📝",ex:"Nach unserer Absprache komme ich jeden Morgen um acht Uhr."},
-   {de:"sich erkundigen",ka:"გამოკითხვა",img:"❓",ex:"Die Tochter erkundigt sich jeden Tag, wie es ihrer Mutter geht."},
-   {de:"erreichbar",ka:"კავშირზე ყოფნა",img:"📶",ex:"In der Nacht bin ich für Notfälle immer telefonisch erreichbar."},
-   {de:"die Angehörigen",ka:"ახლობლები",img:"👨‍👩‍👧",ex:"Die Angehörigen freuen sich sehr über die liebevolle Betreuung."},
-   {de:"der Termin",ka:"ვიზიტი, შეხვედრის დრო",img:"🗓️",ex:"Der nächste Termin beim Hausarzt ist am Donnerstag um elf Uhr."},
-   {de:"absagen",ka:"გაუქმება",img:"🚫",ex:"Den Termin mussten wir absagen, weil die Seniorin krank war."}
+   {de:"die Voraussetzung",ka:"წინაპირობა",img:"📌",ex:"Gute Deutschkenntnisse sind eine wichtige Voraussetzung für diese Stelle."},
+   {de:"der Nachweis",ka:"დამადასტურებელი საბუთი",img:"🪪",ex:"Bitte bringen Sie einen Nachweis über Ihre Ausbildung mit."},
+   {de:"einreichen",ka:"წარდგენა",img:"📤",ex:"Den Antrag können Sie online oder persönlich einreichen."},
+   {de:"die Frist",ka:"ვადა",img:"⏳",ex:"Die Frist für die Unterlagen endet am nächsten Freitag."},
+   {de:"verlängern",ka:"გახანგრძლივება",img:"📆",ex:"Können wir den Vertrag um drei Monate verlängern?"},
+   {de:"die Verantwortung",ka:"პასუხისმგებლობა",img:"🎯",ex:"In diesem Beruf trägt man viel Verantwortung für andere Menschen."},
+   {de:"sich beschweren",ka:"ჩივილი",img:"🗣️",ex:"Wenn etwas nicht korrekt ist, darf man sich höflich beschweren."},
+   {de:"der Vorschlag",ka:"წინადადება",img:"💡",ex:"Ihr Vorschlag klingt gut, wir probieren es so aus."},
+   {de:"widersprechen",ka:"შეწინააღმდეგება",img:"✋",ex:"Man kann widersprechen, ohne unfreundlich zu werden."},
+   {de:"zusammenfassen",ka:"შეჯამება",img:"🧠",ex:"Können Sie am Ende bitte die wichtigsten Punkte zusammenfassen?"}
   ]}
 ];
 const GRAMMAR=[
- {q:"Ich bleibe heute länger bei der Seniorin, ___ sie nicht allein ist.",opts:["weil","obwohl","trotzdem"],a:0,why:"„weil“ nennt den Grund."},
- {q:"___ sie sehr müde ist, lächelt sie immer noch freundlich.",opts:["Weil","Obwohl","Deshalb"],a:1,why:"„obwohl“ = es ist so, aber trotzdem anders als erwartet."},
- {q:"Höflich beim Arzt: „___ Sie mir bitte helfen?“",opts:["Kannst","Könnten","Willst"],a:1,why:"„Könnten Sie …?“ ist die höfliche Form (Konjunktiv II)."},
- {q:"Ana freut sich ___ das Telefonat mit der Familie morgen.",opts:["über","auf","an"],a:1,why:"Etwas Zukünftiges: sich freuen AUF + Akkusativ."},
- {q:"Ana freut sich ___ das schöne Geschenk von gestern.",opts:["auf","über","von"],a:1,why:"Etwas, das schon da ist: sich freuen ÜBER + Akkusativ."},
- {q:"Es ist wichtig, die Tabletten pünktlich ___.",opts:["geben","zu geben","gibt"],a:1,why:"Nach „Es ist wichtig“ kommt „zu + Infinitiv“."},
- {q:"Heute geht es der Seniorin viel ___ als gestern.",opts:["gut","besser","am besten"],a:1,why:"Vergleich mit „als“ → Komparativ: besser."},
- {q:"Nach dem langen Spaziergang muss sie sich unbedingt ___.",opts:["ausruhen","ausruhst","ruhen aus sich"],a:0,why:"Reflexiv + Infinitiv: sich ausruhen."},
- {q:"Das ist der Anruf, ___ ich den ganzen Tag gewartet habe.",opts:["auf den","über den","an dem"],a:0,why:"warten AUF + Akkusativ → auf den."},
- {q:"Sie spricht leise, ___ die Seniorin nicht aufwacht.",opts:["damit","weil","obwohl"],a:0,why:"„damit“ nennt die Absicht: zu diesem Zweck."},
- {q:"Können Sie mir sagen, wann der Arzt ___?",opts:["kommt morgen","morgen kommt","kommt er morgen"],a:1,why:"In der indirekten Frage steht das Verb am Ende."},
- {q:"Je mehr Geduld man hat, ___ leichter wird diese Arbeit.",opts:["umso","als","wie"],a:0,why:"„Je …, umso/desto …“ vergleicht zwei Entwicklungen."}
+ {q:"___ der Zug angekommen war, liefen alle schnell zum Gleis.",opts:["Nachdem","Bevor","Trotzdem"],a:0,why:"„nachdem“ = zuerst passierte das eine, dann das andere."},
+ {q:"Ruf mich bitte an, ___ du zu Hause bist.",opts:["sobald","obwohl","damit"],a:0,why:"„sobald“ = direkt in dem Moment, wenn etwas passiert."},
+ {q:"___ die Heizung morgen noch kaputt ist, rufe ich den Vermieter an.",opts:["Falls","Weil","Damit"],a:0,why:"„falls“ nennt eine mögliche Bedingung: wenn."},
+ {q:"Die Wohnung ___ gerade renoviert.",opts:["wird","ist werden","werden"],a:0,why:"Passiv Präsens: wird + Partizip II."},
+ {q:"Wenn ich mehr Zeit ___, würde ich jeden Tag Deutsch üben.",opts:["hätte","habe gehabt","haben"],a:0,why:"Konjunktiv II von „haben“: hätte."},
+ {q:"Das ist der Nachbar, ___ ich gestern geholfen habe.",opts:["dem","den","dessen"],a:0,why:"helfen + Dativ, deshalb: dem."},
+ {q:"Das ist die Frau, ___ Tochter in Berlin studiert.",opts:["deren","die","der sie"],a:0,why:"Besitz bei einer Frau: deren Tochter."},
+ {q:"___ des Regens sind wir pünktlich angekommen.",opts:["Trotz","Wegen","Ohne"],a:0,why:"„trotz“ + Genitiv = obwohl es geregnet hat."},
+ {q:"___ eines technischen Problems fällt der Zug aus.",opts:["Wegen","Trotz","Statt"],a:0,why:"„wegen“ nennt den Grund und steht mit Genitiv."},
+ {q:"Du kannst ___ heute ___ morgen kommen.",opts:["entweder … oder","nicht nur … sondern","je … umso"],a:0,why:"Eine von zwei Möglichkeiten: entweder … oder."},
+ {q:"Sie spricht nicht nur Georgisch, ___ auch gut Deutsch.",opts:["sondern","aber trotzdem","oder"],a:0,why:"Feste Verbindung: nicht nur …, sondern auch …"},
+ {q:"___ lange zu warten, hat sie direkt in der Praxis angerufen.",opts:["Anstatt","Um","Ohne dass"],a:0,why:"„anstatt zu + Infinitiv“ = sie hat etwas anderes getan."}
 ];
 const HOERPRUEFUNG=[
- {title:"Übung 1: Der Anruf der Tochter",
-  text:"Guten Tag, hier spricht Frau Schneider. Ich rufe an, weil meine Mutter morgen einen Termin beim Hausarzt hat. Der Termin ist um elf Uhr. Ana, könnten Sie meine Mutter bitte begleiten? Sie soll eine warme Jacke und ihre Versichertenkarte mitnehmen. Nach dem Termin rufen Sie mich bitte an und sagen mir Bescheid, wie es war. Vielen Dank für Ihre liebevolle Hilfe!",
+ {title:"Übung 1: Durchsage am Bahnhof",
+  text:"Achtung, eine Durchsage für Reisende nach Trier. Der Regionalzug um 14 Uhr 20 hat heute ungefähr fünfzehn Minuten Verspätung. Er fährt nicht von Gleis drei, sondern von Gleis fünf ab. Reisende mit Anschluss nach Luxemburg steigen bitte in Trier um. Die nächste Information hören Sie in zehn Minuten.",
   qs:[
-   {q:"Warum ruft Frau Schneider an?",opts:["Wegen eines Arzttermins ihrer Mutter","Weil sie eine neue Betreuerin sucht","Wegen eines Geburtstags"],a:0},
-   {q:"Um wie viel Uhr ist der Termin?",opts:["Um zehn Uhr","Um elf Uhr","Um zwölf Uhr"],a:1},
-   {q:"Was soll die Mutter mitnehmen?",opts:["Nur ihren Regenschirm","Eine warme Jacke und die Versichertenkarte","Ein neues Rezeptbuch"],a:1},
-   {q:"Was soll Ana nach dem Termin tun?",opts:["Die Tochter anrufen und Bescheid sagen","Sofort nach Hause fahren","Einen neuen Termin absagen"],a:0}
+   {q:"Wohin fährt der Zug?",opts:["Nach Trier","Nach Mannheim","Nach Berlin"],a:0},
+   {q:"Wie viel Verspätung hat er ungefähr?",opts:["Fünf Minuten","Fünfzehn Minuten","Fünfzig Minuten"],a:1},
+   {q:"Von welchem Gleis fährt er ab?",opts:["Gleis drei","Gleis vier","Gleis fünf"],a:2},
+   {q:"Wo steigen Reisende nach Luxemburg um?",opts:["In Trier","In Saarbrücken","Gar nicht"],a:0}
   ]},
- {title:"Übung 2: Am Abend",
-  text:"Am Abend sitzt Frau Müller gemütlich im Wohnzimmer. Ana bringt ihr eine warme Decke und eine Tasse Tee. Sie erzählt von ihrer Familie in Georgien, und Frau Müller lächelt. Sie sagt: Ana, bei dir fühle ich mich wohl. Du hast so viel Geduld mit mir. Dafür bin ich dir sehr dankbar.",
+ {title:"Übung 2: Problem in der Wohnung",
+  text:"Guten Tag, hier ist Ana. Ich rufe wegen der Heizung in meiner Wohnung an. Seit gestern bleibt das Schlafzimmer kalt, aber im Wohnzimmer funktioniert alles. Könnte am Donnerstag jemand zur Reparatur kommen? Ich bin ab zehn Uhr zu Hause. Bitte rufen Sie mich vorher kurz an, damit ich Bescheid weiß. Vielen Dank.",
   qs:[
-   {q:"Wo sitzt Frau Müller am Abend?",opts:["In der Küche","Im Wohnzimmer","Im Garten"],a:1},
-   {q:"Was bringt Ana ihr?",opts:["Eine Decke und eine Tasse Tee","Eine Tablette und Wasser","Ein Buch und eine Brille"],a:0},
-   {q:"Wie fühlt sich Frau Müller bei Ana?",opts:["Unsicher","Wohl und dankbar","Langweilig"],a:1}
+   {q:"Warum ruft Ana an?",opts:["Die Heizung im Schlafzimmer geht nicht","Sie sucht eine neue Wohnung","Die Miete ist zu hoch"],a:0},
+   {q:"Seit wann ist das Schlafzimmer kalt?",opts:["Seit einer Woche","Seit gestern","Seit heute Morgen"],a:1},
+   {q:"Wann soll jemand zur Reparatur kommen?",opts:["Am Dienstag","Am Donnerstag","Am Samstag"],a:1},
+   {q:"Ab wann ist Ana zu Hause?",opts:["Ab acht Uhr","Ab neun Uhr","Ab zehn Uhr"],a:2}
   ]}
 ];
 const ALLWORDS=PACKS.flatMap(p=>p.words.map(w=>({...w,level:p.level,pack:p.title})));
